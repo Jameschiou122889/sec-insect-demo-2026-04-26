@@ -1,0 +1,172 @@
+<!doctype html>
+<html lang="zh-Hant">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Option H · Naturalist Manuscript</title>
+<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,400;0,700;1,400;1,700&family=IM+Fell+English+SC&family=La+Belle+Aurore&family=Noto+Serif+TC:wght@400;700&display=swap" rel="stylesheet">
+<style>
+  :root {
+    --paper: #f0e4c8;
+    --paper-shade: #d9c89c;
+    --paper-edge: #b8a47a;
+    --ink: #3d2a14;
+    --ink-sub: #6b4e2c;
+    --sepia: #7a5a2e;
+    --red-stamp: #8a2a18;
+    --gold: #a47230;
+    --font-h: "IM Fell English SC", "Noto Serif TC", serif;
+    --font-b: "Cormorant Garamond", "Noto Serif TC", serif;
+    --font-w: "La Belle Aurore", cursive;
+  }
+  * { box-sizing: border-box; margin: 0; padding: 0; }
+  body { font-family: var(--font-b); color: var(--ink); background: var(--paper);
+    background-image:
+      radial-gradient(ellipse at 50% 0%, rgba(122,90,46,0.12) 0%, transparent 60%),
+      radial-gradient(circle at 20% 80%, rgba(184,164,122,0.18) 0%, transparent 40%),
+      radial-gradient(circle at 80% 60%, rgba(184,164,122,0.15) 0%, transparent 40%);
+    font-size: 17px; line-height: 1.7; }
+  .nav { position: sticky; top: 0; z-index: 10; background: var(--ink); color: var(--paper); padding: 10px 16px; display: flex; justify-content: space-between; align-items: center; font-family: "Space Mono", monospace; font-size: 11px; letter-spacing: 0.18em; }
+  .nav a { color: var(--gold); text-decoration: none; }
+
+  /* HERO — old manuscript page */
+  .hero { padding: 36px 22px 56px; position: relative; }
+  .hero::before { content: ""; position: absolute; inset: 18px; border: 1px solid var(--paper-edge); pointer-events: none; }
+  .hero::after { content: ""; position: absolute; inset: 22px; border: 1px solid rgba(122,90,46,0.3); pointer-events: none; }
+  .hero-stamp {
+    position: absolute; top: 30px; right: 32px;
+    width: 72px; height: 72px; border-radius: 50%;
+    border: 2px solid var(--red-stamp); color: var(--red-stamp);
+    font-family: var(--font-h); font-size: 9px; letter-spacing: 0.1em;
+    display: flex; flex-direction: column; align-items: center; justify-content: center;
+    transform: rotate(-8deg); opacity: 0.85;
+    text-align: center;
+  }
+  .hero-stamp .yr { font-size: 13px; font-weight: 700; }
+  .hero-volume { font-family: var(--font-h); font-size: 12px; color: var(--sepia); letter-spacing: 0.3em; margin-bottom: 16px; }
+  .hero-photo {
+    height: 220px; margin: 24px -4px 24px;
+    border: 1px solid var(--paper-edge);
+    background:
+      repeating-linear-gradient(0deg, rgba(61,42,20,0.04) 0 1px, transparent 1px 14px),
+      linear-gradient(135deg, var(--paper-shade) 0%, var(--paper) 100%);
+    position: relative;
+  }
+  .hero-photo::before {
+    content: "🦋"; font-size: 5rem;
+    position: absolute; top: 50%; left: 50%; transform: translate(-50%, -50%);
+    filter: sepia(1) saturate(0.8) hue-rotate(-15deg);
+    opacity: 0.7;
+  }
+  .hero-photo::after { content: "Plate I — Lepidoptera Specimen, copperplate engraving"; position: absolute; bottom: 8px; left: 12px; font-family: var(--font-b); font-style: italic; font-size: 12px; color: var(--sepia); }
+  .hero h1 {
+    font-family: var(--font-h); font-size: 1.9rem; line-height: 1.3;
+    color: var(--ink); margin-bottom: 8px; text-align: center; letter-spacing: 0.02em;
+  }
+  .hero .latin { font-family: var(--font-b); font-style: italic; color: var(--sepia); text-align: center; margin-bottom: 24px; font-size: 1rem; }
+  .hero p.lead { text-indent: 2em; color: var(--ink-sub); margin-bottom: 12px; font-size: 1rem; }
+  .hero p.lead::first-letter { font-family: var(--font-h); font-size: 2.4em; float: left; line-height: 0.9; padding: 4px 8px 0 0; color: var(--red-stamp); }
+  .signature { margin-top: 24px; padding-top: 16px; border-top: 1px solid rgba(122,90,46,0.3); font-family: var(--font-w); font-size: 1.4rem; color: var(--sepia); }
+
+  /* DAY COVER */
+  .day { padding: 40px 18px; position: relative; }
+  .day-cover {
+    border: 2px solid var(--paper-edge); background: var(--paper);
+    background-image: repeating-linear-gradient(0deg, rgba(61,42,20,0.02) 0 1px, transparent 1px 18px);
+    padding: 24px 22px; position: relative;
+  }
+  .day-cover::before {
+    content: "Plate II"; position: absolute; top: -14px; left: 24px;
+    background: var(--paper); padding: 2px 12px;
+    font-family: var(--font-h); font-size: 11px; color: var(--sepia); letter-spacing: 0.2em;
+  }
+  .day-cover .id { font-family: var(--font-h); font-size: 11px; color: var(--sepia); margin-bottom: 6px; letter-spacing: 0.2em; }
+  .day-cover h3 { font-family: var(--font-h); font-size: 1.6rem; margin-bottom: 6px; line-height: 1.3; color: var(--ink); }
+  .day-cover .latin { font-family: var(--font-b); font-style: italic; color: var(--red-stamp); font-size: 1rem; margin-bottom: 16px; }
+  .day-cover .brief { color: var(--ink-sub); font-size: 0.95rem; }
+  .day-cover .brief::first-letter { font-family: var(--font-h); font-size: 1.8em; float: left; line-height: 0.85; padding: 2px 6px 0 0; color: var(--red-stamp); }
+
+  /* LESSON */
+  .lessons { padding: 24px 14px; }
+  .lessons .lbl { font-family: var(--font-h); font-size: 11px; color: var(--sepia); margin-bottom: 14px; letter-spacing: 0.25em; text-align: center; }
+  .lesson { background: var(--paper); padding: 16px 18px; margin-bottom: 12px; border: 1px solid rgba(122,90,46,0.4); position: relative; }
+  .lesson::before { content: "❦"; position: absolute; top: -10px; left: 50%; transform: translateX(-50%); background: var(--paper); padding: 0 6px; color: var(--gold); font-size: 14px; }
+  .lesson-head { display: flex; align-items: baseline; gap: 12px; margin-bottom: 8px; }
+  .lesson-idx { font-family: var(--font-h); font-size: 1.6rem; color: var(--red-stamp); line-height: 1; flex-shrink: 0; }
+  .lesson-name { font-family: var(--font-h); font-size: 1.15rem; color: var(--ink); }
+  .lesson-desc { font-size: 0.95rem; color: var(--ink-sub); margin-bottom: 12px; line-height: 1.65; }
+  .badges { display: flex; flex-direction: column; gap: 8px; margin-top: 12px; padding-top: 12px; border-top: 1px solid rgba(122,90,46,0.3); }
+  .badge { font-family: var(--font-h); font-size: 11px; padding: 3px 10px; border: 1px solid currentColor; border-radius: 0; align-self: flex-start; letter-spacing: 0.05em; }
+  .badge.tw { color: var(--red-stamp); background: rgba(138,42,24,0.05); }
+  .badge.ngss { color: #2e5a7c; background: rgba(46,90,124,0.05); }
+  .badge.ib { color: #3a6b48; background: rgba(58,107,72,0.05); }
+  .ct { color: var(--ink-sub); font-size: 0.86rem; margin-top: 2px; font-style: italic; }
+
+  /* SWATCH */
+  .swatch { padding: 26px 18px; background: var(--ink); color: var(--paper); }
+  .swatch h4 { font-family: var(--font-h); font-size: 11px; color: var(--gold); margin-bottom: 14px; letter-spacing: 0.25em; text-align: center; }
+  .palette { display: grid; grid-template-columns: repeat(4, 1fr); gap: 8px; }
+  .swatch-cell { aspect-ratio: 1; display: flex; flex-direction: column; align-items: center; justify-content: center; font-family: "Space Mono", monospace; font-size: 9px; border: 1px solid rgba(255,255,255,0.15); }
+  .sw-paper { background: var(--paper); color: var(--ink); }
+  .sw-sepia { background: var(--sepia); }
+  .sw-red { background: var(--red-stamp); }
+  .sw-gold { background: var(--gold); color: var(--ink); }
+</style>
+</head>
+<body>
+<div class="nav"><a href="./g.html">← G</a><span>OPTION H · NATURALIST</span><a href="./i.html">I →</a></div>
+
+<section class="hero">
+  <div class="hero-stamp">
+    <div>EX·LIB</div>
+    <div class="yr">1758</div>
+    <div>SEC</div>
+  </div>
+  <div class="hero-volume">— VOL · I · INSECTORUM ATLAS —</div>
+  <h1>Insectorum<br>Mira Potestates</h1>
+  <p class="latin"><em>«Five marvellous abilities of the insect kingdom»</em></p>
+  <div class="hero-photo"></div>
+  <p class="lead">本集記述五種昆蟲所具之奇妙能力——超凡感知、冷光發放、反重力飛行、時間旅行（化石遺留）、超級建築構造。學員將以五日之間，親手繪製、實驗、記錄。</p>
+  <p class="lead">每日一卷，每卷四部，附以拉丁學名與三大課綱對照之徽記。</p>
+  <div class="signature">— Compiled at SEC, Anno 2026 —</div>
+</section>
+
+<section class="day">
+  <div class="day-cover">
+    <div class="id">— Volume II · Caput II —</div>
+    <h3>De Bioluminescentia<br>et Stridulatione</h3>
+    <p class="latin"><em>Lampyridae &amp; Cicadidae</em> — 螢火蟲與蟬</p>
+    <p class="brief">古者博物家觀察螢火蟲腹節能於黑暗中發光，蟬於高樹發響徹百步之聲。今日吾輩以化學試劑復現冷光，以聲譜儀拆解蟬鳴，繪入手稿。</p>
+  </div>
+</section>
+
+<section class="lessons">
+  <div class="lbl">— Caput II · Quattuor Lessones —</div>
+  <div class="lesson">
+    <div class="lesson-head"><div class="lesson-idx">I.</div><div class="lesson-name">Experimentum Lucis Frigidae</div></div>
+    <p class="lesson-desc">調配冷光試劑（魯米諾＋過氧化氫＋催化劑）；在黑暗中讓試管發光，驗證螢火蟲發光效率為何是 LED 的 10 倍。</p>
+    <div class="badges">
+      <div><span class="badge tw">INa-III-7</span><p class="ct">化學反應的能量轉換</p></div>
+      <div><span class="badge ngss">NGSS 5-PS1-2</span><p class="ct">化學反應與能量守恆</p></div>
+      <div><span class="badge ib">IB How-World-Works</span><p class="ct">為什麼生物能製造光</p></div>
+    </div>
+  </div>
+  <div class="lesson">
+    <div class="lesson-head"><div class="lesson-idx">II.</div><div class="lesson-name">Analysis Cantus Cicadae</div></div>
+    <p class="lesson-desc">app 錄下 3 種台灣蟬鳴叫，聲譜儀對比頻率與聲壓——以科學方法辨識物種。</p>
+  </div>
+</section>
+
+<section class="swatch">
+  <h4>— Color Palette —</h4>
+  <div class="palette">
+    <div class="swatch-cell sw-paper">PAPER<br>f0e4c8</div>
+    <div class="swatch-cell sw-sepia">SEPIA<br>7a5a2e</div>
+    <div class="swatch-cell sw-red">STAMP<br>8a2a18</div>
+    <div class="swatch-cell sw-gold">GOLD<br>a47230</div>
+  </div>
+</section>
+
+<div class="nav"><a href="./g.html">← G</a><span>SAMPLE END · TAP I FOR NEXT</span><a href="./i.html">I →</a></div>
+</body>
+</html>

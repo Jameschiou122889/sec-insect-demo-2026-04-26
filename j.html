@@ -1,0 +1,183 @@
+<!doctype html>
+<html lang="zh-Hant">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Option J · Cyberpunk Neon</title>
+<link href="https://fonts.googleapis.com/css2?family=Orbitron:wght@500;700;900&family=Rajdhani:wght@500;700&family=Share+Tech+Mono&family=Noto+Sans+TC:wght@400;500;700&display=swap" rel="stylesheet">
+<style>
+  :root {
+    --bg: #0a0118;
+    --bg-2: #160d2c;
+    --magenta: #ff2d75;
+    --cyan: #00f0ff;
+    --violet: #b347ff;
+    --yellow: #fdfd54;
+    --text: #e6dffa;
+    --text-sub: #9c8ec5;
+    --font-h: "Orbitron", sans-serif;
+    --font-d: "Share Tech Mono", monospace;
+    --font-b: "Rajdhani", "Noto Sans TC", sans-serif;
+  }
+  * { box-sizing: border-box; margin: 0; padding: 0; }
+  body { font-family: var(--font-b); color: var(--text); background: var(--bg); line-height: 1.55;
+    background-image:
+      linear-gradient(135deg, rgba(255,45,117,0.06) 0%, transparent 40%),
+      linear-gradient(225deg, rgba(0,240,255,0.06) 0%, transparent 40%); }
+  .nav { position: sticky; top: 0; z-index: 10; background: var(--bg-2); color: var(--cyan); padding: 10px 16px; display: flex; justify-content: space-between; align-items: center; font-family: var(--font-d); font-size: 11px; letter-spacing: 0.18em; border-bottom: 1px solid var(--magenta); }
+  .nav a { color: var(--magenta); text-decoration: none; }
+
+  .glitch {
+    position: relative; display: inline-block;
+    text-shadow: 2px 0 var(--magenta), -2px 0 var(--cyan);
+  }
+
+  /* HERO */
+  .hero { padding: 36px 18px 56px; position: relative; overflow: hidden; }
+  .hero::before { content: ""; position: absolute; inset: 0; background:
+    repeating-linear-gradient(0deg, rgba(0,240,255,0.04) 0 1px, transparent 1px 4px);
+    pointer-events: none; }
+  .hero-corner { position: absolute; top: 16px; right: 14px; font-family: var(--font-d); font-size: 10px; color: var(--cyan); letter-spacing: 0.1em; }
+  .hero-corner .ln { display: block; }
+  .hero-corner .ln-1 { color: var(--magenta); }
+  .hero-photo {
+    margin: 24px 0 28px; min-height: 220px; position: relative;
+    background:
+      linear-gradient(45deg, rgba(255,45,117,0.15) 0%, transparent 50%),
+      linear-gradient(-45deg, rgba(0,240,255,0.15) 0%, transparent 50%),
+      var(--bg-2);
+    border: 1px solid var(--magenta);
+    box-shadow: 0 0 24px rgba(255,45,117,0.4), inset 0 0 60px rgba(0,240,255,0.05);
+    display: flex; align-items: center; justify-content: center; overflow: hidden;
+  }
+  .hero-photo::before {
+    content: "🦋"; font-size: 6rem;
+    filter: drop-shadow(0 0 16px var(--magenta)) drop-shadow(0 0 24px var(--cyan)) hue-rotate(60deg);
+  }
+  .hero-photo::after {
+    content: "[ NEURAL_SCAN_PENDING ]"; position: absolute; bottom: 12px; left: 16px;
+    font-family: var(--font-d); font-size: 11px; color: var(--cyan); letter-spacing: 0.15em;
+    text-shadow: 0 0 8px var(--cyan);
+  }
+  .hero-kicker { font-family: var(--font-d); font-size: 11px; color: var(--magenta); letter-spacing: 0.2em; margin-bottom: 14px; text-shadow: 0 0 6px rgba(255,45,117,0.5); }
+  .hero h1 { font-family: var(--font-h); font-weight: 900; font-size: 2.4rem; line-height: 1; letter-spacing: 0.04em; margin-bottom: 16px; color: var(--text); text-transform: uppercase; }
+  .hero h1 .neon-c { color: var(--cyan); text-shadow: 0 0 12px var(--cyan), 0 0 24px var(--cyan); }
+  .hero h1 .neon-m { color: var(--magenta); text-shadow: 0 0 12px var(--magenta), 0 0 24px var(--magenta); }
+  .hero h1 span { display: block; }
+  .hero .lead { color: var(--text-sub); font-size: 0.95rem; margin-bottom: 8px; font-family: var(--font-b); font-weight: 500; }
+  .barcode { margin-top: 22px; padding: 12px 16px; border: 1px solid var(--cyan); display: flex; justify-content: space-between; align-items: center; }
+  .barcode .lines { display: flex; gap: 1px; }
+  .barcode .lines span { display: inline-block; width: 2px; height: 22px; background: var(--cyan); }
+  .barcode .lines span:nth-child(2n) { background: var(--magenta); }
+  .barcode .lines span:nth-child(3n) { width: 4px; }
+  .barcode .lines span:nth-child(5n) { background: var(--violet); }
+  .barcode .id { font-family: var(--font-d); font-size: 11px; color: var(--cyan); letter-spacing: 0.15em; }
+
+  /* DAY */
+  .day { padding: 36px 16px; }
+  .day-cover {
+    background: var(--bg-2); padding: 24px 22px; position: relative;
+    border-left: 4px solid var(--magenta); border-right: 4px solid var(--cyan);
+    background-image: repeating-linear-gradient(90deg, rgba(0,240,255,0.04) 0 1px, transparent 1px 24px);
+  }
+  .day-cover::before { content: "▮▮ ABILITY-002 ▮▮"; position: absolute; top: -10px; left: 16px; background: var(--bg); color: var(--cyan); padding: 0 10px; font-family: var(--font-d); font-size: 10px; letter-spacing: 0.2em; }
+  .day-cover .threat { position: absolute; top: 14px; right: 14px; color: var(--yellow); font-family: var(--font-d); font-size: 10px; padding: 4px 8px; border: 1px solid var(--yellow); letter-spacing: 0.1em; text-shadow: 0 0 6px var(--yellow); }
+  .day-cover h3 { font-family: var(--font-h); font-weight: 900; font-size: 1.9rem; line-height: 1; letter-spacing: 0.05em; color: var(--text); margin-bottom: 6px; text-transform: uppercase; }
+  .day-cover h3 .neon { color: var(--cyan); text-shadow: 0 0 10px var(--cyan); }
+  .day-cover .codename { font-family: var(--font-d); font-size: 11px; color: var(--magenta); margin-bottom: 14px; letter-spacing: 0.15em; }
+  .day-cover .brief { color: var(--text-sub); font-size: 0.9rem; }
+
+  /* LESSON */
+  .lessons { padding: 24px 12px; }
+  .lessons .lbl { font-family: var(--font-d); font-size: 11px; color: var(--magenta); margin-bottom: 14px; letter-spacing: 0.25em; text-shadow: 0 0 6px rgba(255,45,117,0.5); }
+  .lesson { background: var(--bg-2); padding: 16px 16px; margin-bottom: 12px; position: relative; border-bottom: 1px solid var(--cyan); border-top: 1px solid var(--magenta); }
+  .lesson::before { content: ""; position: absolute; top: 0; left: 0; bottom: 0; width: 2px; background: linear-gradient(180deg, var(--magenta), var(--cyan)); }
+  .lesson::after { content: "◢"; position: absolute; top: 0; right: 0; color: var(--cyan); font-size: 12px; padding: 2px 4px; }
+  .lesson-head { display: flex; align-items: center; gap: 12px; margin-bottom: 10px; }
+  .lesson-idx { background: var(--bg); border: 1px solid var(--magenta); color: var(--magenta); font-family: var(--font-h); font-weight: 900; font-size: 14px; width: 36px; height: 36px; display: flex; align-items: center; justify-content: center; flex-shrink: 0; box-shadow: 0 0 12px rgba(255,45,117,0.4); }
+  .lesson-name { font-family: var(--font-h); font-weight: 700; font-size: 1.2rem; letter-spacing: 0.04em; color: var(--text); text-transform: uppercase; }
+  .lesson-desc { font-size: 0.92rem; color: var(--text-sub); margin-bottom: 12px; padding-left: 12px; border-left: 1px solid var(--violet); }
+  .badges { display: flex; flex-direction: column; gap: 8px; margin-top: 12px; padding-top: 10px; border-top: 1px solid rgba(179,71,255,0.3); }
+  .badge { font-family: var(--font-d); font-size: 11px; padding: 3px 9px; align-self: flex-start; }
+  .badge.tw { color: var(--magenta); border: 1px solid var(--magenta); text-shadow: 0 0 4px var(--magenta); }
+  .badge.ngss { color: var(--cyan); border: 1px solid var(--cyan); text-shadow: 0 0 4px var(--cyan); }
+  .badge.ib { color: var(--yellow); border: 1px solid var(--yellow); text-shadow: 0 0 4px var(--yellow); }
+  .ct { color: var(--text-sub); font-size: 0.86rem; margin-top: 2px; font-family: var(--font-b); }
+
+  /* SWATCH */
+  .swatch { padding: 26px 16px; background: var(--bg-2); border-top: 1px solid var(--magenta); }
+  .swatch h4 { font-family: var(--font-d); font-size: 11px; color: var(--cyan); margin-bottom: 14px; letter-spacing: 0.25em; text-align: center; }
+  .palette { display: grid; grid-template-columns: repeat(4, 1fr); gap: 8px; }
+  .swatch-cell { aspect-ratio: 1; display: flex; flex-direction: column; align-items: center; justify-content: center; font-family: var(--font-d); font-size: 9px; color: var(--bg); position: relative; }
+  .sw-bg { background: var(--bg); color: var(--magenta); border: 1px solid var(--magenta); box-shadow: 0 0 12px rgba(255,45,117,0.4); }
+  .sw-m { background: var(--magenta); box-shadow: 0 0 16px var(--magenta); }
+  .sw-c { background: var(--cyan); box-shadow: 0 0 16px var(--cyan); }
+  .sw-v { background: var(--violet); color: #fff; box-shadow: 0 0 16px var(--violet); }
+</style>
+</head>
+<body>
+<div class="nav"><a href="./i.html">← I</a><span>OPTION J · CYBERPUNK</span><a href="./k.html">K →</a></div>
+
+<section class="hero">
+  <div class="hero-corner">
+    <span class="ln ln-1">SEC.NETWORK</span>
+    <span class="ln">// FILE 0x002</span>
+    <span class="ln">// 2026.07</span>
+  </div>
+  <div class="hero-photo"></div>
+  <div class="hero-kicker">▮▮ ENTOMOLOGY DIVISION · CLEARANCE 6-12YR ▮▮</div>
+  <h1>
+    <span class="neon-c">UNLOCK</span>
+    <span class="neon-m">5 ABILITIES</span>
+  </h1>
+  <p class="lead">超級感知 · 冷光發射 · 反重力飛行 · 時間旅行 · 超級建築。5 種昆蟲超能力。5 天神經連線。10 份分析報告。</p>
+  <p class="lead">// pre-loading neural interface...</p>
+  <div class="barcode">
+    <div class="lines">
+      <span></span><span></span><span></span><span></span><span></span>
+      <span></span><span></span><span></span><span></span><span></span>
+      <span></span><span></span><span></span><span></span><span></span>
+    </div>
+    <div class="id">SEC-INSECT-X02</div>
+  </div>
+</section>
+
+<section class="day">
+  <div class="day-cover">
+    <div class="threat">CLR-LV.2</div>
+    <h3>SOUND × <span class="neon">COLD LIGHT</span></h3>
+    <div class="codename">// codename: 螢火蟲 + 蟬</div>
+    <p class="brief">// task-002 接收完成。目標生物可在腹部製造冷光，效率超越 LED 10 倍。次目標可發出 100m 外可聽見的聲波。指派任務：化學試劑復現 + 聲譜儀數據採集。</p>
+  </div>
+</section>
+
+<section class="lessons">
+  <div class="lbl">// DAY-002 // PROTOCOL.LIST</div>
+  <div class="lesson">
+    <div class="lesson-head"><div class="lesson-idx">01</div><div class="lesson-name">CHEM_LIGHT_REPLICATION</div></div>
+    <p class="lesson-desc">調配冷光試劑（魯米諾＋過氧化氫＋催化劑）；驗證螢火蟲發光效率為何是 LED 的 10 倍。</p>
+    <div class="badges">
+      <div><span class="badge tw">tw.INa-III-7</span><p class="ct">化學反應的能量轉換</p></div>
+      <div><span class="badge ngss">us.NGSS.5-PS1-2</span><p class="ct">化學反應與能量守恆</p></div>
+      <div><span class="badge ib">ib.HOW-WORLD-WORKS</span><p class="ct">為什麼生物能製造光</p></div>
+    </div>
+  </div>
+  <div class="lesson">
+    <div class="lesson-head"><div class="lesson-idx">02</div><div class="lesson-name">CICADA_SPECTRUM_ANALYSIS</div></div>
+    <p class="lesson-desc">app 錄下 3 種台灣蟬鳴叫，聲譜儀對比頻率與聲壓——以科學方法辨識物種。</p>
+  </div>
+</section>
+
+<section class="swatch">
+  <h4>// COLOR.MATRIX</h4>
+  <div class="palette">
+    <div class="swatch-cell sw-bg">VOID<br>0a0118</div>
+    <div class="swatch-cell sw-m">MAGENTA<br>ff2d75</div>
+    <div class="swatch-cell sw-c">CYAN<br>00f0ff</div>
+    <div class="swatch-cell sw-v">VIOLET<br>b347ff</div>
+  </div>
+</section>
+
+<div class="nav"><a href="./i.html">← I</a><span>SAMPLE END · TAP K FOR NEXT</span><a href="./k.html">K →</a></div>
+</body>
+</html>

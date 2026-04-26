@@ -1,0 +1,172 @@
+<!doctype html>
+<html lang="zh-Hant">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Option K · Documentary Cinema</title>
+<link href="https://fonts.googleapis.com/css2?family=Cormorant+Infant:wght@500;700&family=Inter:wght@300;500;700&family=JetBrains+Mono:wght@400&display=swap" rel="stylesheet">
+<style>
+  :root {
+    --black: #0a0a0a;
+    --black-2: #181818;
+    --grain: #232323;
+    --light: #f5f1ea;
+    --light-sub: #b8b0a4;
+    --gold: #c9a86a;
+    --warn: #e85e2a;
+    --font-h: "Cormorant Infant", "Noto Serif TC", serif;
+    --font-d: "JetBrains Mono", monospace;
+    --font-b: "Inter", "Noto Sans TC", sans-serif;
+  }
+  * { box-sizing: border-box; margin: 0; padding: 0; }
+  body { font-family: var(--font-b); color: var(--light); background: var(--black); line-height: 1.65; font-weight: 300; }
+  .nav { position: sticky; top: 0; z-index: 10; background: rgba(10,10,10,0.92); backdrop-filter: blur(8px); color: var(--gold); padding: 12px 20px; display: flex; justify-content: space-between; align-items: center; font-family: var(--font-d); font-size: 11px; letter-spacing: 0.2em; border-bottom: 1px solid rgba(201,168,106,0.2); }
+  .nav a { color: var(--warn); text-decoration: none; }
+
+  /* HERO — full bleed cinema */
+  .hero {
+    position: relative; min-height: 540px;
+    background:
+      linear-gradient(180deg, transparent 30%, rgba(10,10,10,0.95) 95%),
+      linear-gradient(135deg, #1a1410 0%, #2a1f15 50%, #0a0a0a 100%);
+    color: var(--light);
+    display: flex; flex-direction: column; justify-content: flex-end;
+    padding: 0 24px 36px;
+  }
+  .hero::before {
+    content: "🦋"; position: absolute; top: 22%; left: 50%; transform: translate(-50%, -50%);
+    font-size: 7rem; opacity: 0.55;
+    filter: grayscale(0.4) drop-shadow(0 8px 24px rgba(0,0,0,0.6));
+  }
+  .hero::after {
+    content: ""; position: absolute; inset: 0; pointer-events: none;
+    background: repeating-linear-gradient(0deg, rgba(255,255,255,0.02) 0 1px, transparent 1px 3px);
+  }
+  .hero-vol { font-family: var(--font-d); font-size: 10px; color: var(--gold); letter-spacing: 0.3em; margin-bottom: 16px; }
+  .hero-title { font-family: var(--font-h); font-size: 2.6rem; font-weight: 500; line-height: 1.05; letter-spacing: -0.01em; margin-bottom: 16px; }
+  .hero-title em { font-style: italic; color: var(--gold); }
+  .hero-sub { font-family: var(--font-h); font-style: italic; font-size: 1.1rem; color: var(--light-sub); margin-bottom: 22px; }
+  .hero-meta { display: flex; gap: 18px; padding-top: 18px; border-top: 1px solid rgba(245,241,234,0.2); font-family: var(--font-d); font-size: 11px; color: var(--light-sub); letter-spacing: 0.1em; }
+  .hero-meta span:not(:last-child)::after { content: "·"; margin-left: 18px; opacity: 0.6; }
+  .hero-meta strong { color: var(--gold); font-weight: 400; }
+
+  .subtitle-bar {
+    background: var(--black);
+    padding: 14px 24px; border-top: 1px solid var(--gold); border-bottom: 1px solid var(--gold);
+    text-align: center;
+    font-family: var(--font-h); font-style: italic; font-size: 1.05rem; color: var(--light);
+    letter-spacing: 0.02em;
+  }
+
+  /* DAY */
+  .day { padding: 0; background: var(--black); position: relative; }
+  .day-cover {
+    position: relative; min-height: 360px;
+    background:
+      linear-gradient(180deg, rgba(10,10,10,0.3) 0%, rgba(10,10,10,0.95) 100%),
+      linear-gradient(135deg, #2a2418 0%, #1a1410 100%);
+    color: var(--light);
+    display: flex; flex-direction: column; justify-content: flex-end;
+    padding: 0 22px 32px;
+  }
+  .day-cover::before {
+    content: "💡"; position: absolute; top: 30%; left: 50%; transform: translate(-50%, -50%);
+    font-size: 5rem; opacity: 0.55; filter: drop-shadow(0 4px 16px rgba(0,0,0,0.5));
+  }
+  .day-cover .ep { position: absolute; top: 22px; left: 22px; font-family: var(--font-d); font-size: 11px; color: var(--gold); letter-spacing: 0.25em; }
+  .day-cover .runtime { position: absolute; top: 22px; right: 22px; font-family: var(--font-d); font-size: 11px; color: var(--light-sub); letter-spacing: 0.15em; }
+  .day-cover h3 { font-family: var(--font-h); font-size: 2rem; font-weight: 500; line-height: 1.1; margin-bottom: 6px; }
+  .day-cover .codename { font-family: var(--font-h); font-style: italic; color: var(--gold); font-size: 1rem; margin-bottom: 18px; }
+  .day-cover .brief { color: var(--light-sub); font-size: 0.92rem; max-width: 640px; }
+
+  /* LESSON — like film chapters */
+  .lessons { padding: 36px 24px; background: var(--black-2); }
+  .lessons .lbl { font-family: var(--font-d); font-size: 10px; color: var(--gold); margin-bottom: 22px; letter-spacing: 0.3em; text-align: center; }
+  .lesson { padding: 22px 0; border-bottom: 1px solid rgba(245,241,234,0.1); }
+  .lesson:last-child { border-bottom: none; }
+  .lesson-head { display: flex; gap: 18px; align-items: baseline; margin-bottom: 8px; }
+  .lesson-idx { font-family: var(--font-d); font-size: 12px; color: var(--gold); letter-spacing: 0.2em; min-width: 36px; flex-shrink: 0; }
+  .lesson-name { font-family: var(--font-h); font-size: 1.3rem; font-weight: 500; color: var(--light); line-height: 1.3; }
+  .lesson-desc { font-size: 0.95rem; color: var(--light-sub); margin-bottom: 14px; padding-left: 54px; }
+  @media (max-width: 480px) { .lesson-desc { padding-left: 0; } }
+  .badges { display: flex; flex-direction: column; gap: 6px; margin-top: 10px; padding-left: 54px; padding-top: 12px; border-top: 1px dashed rgba(245,241,234,0.1); }
+  @media (max-width: 480px) { .badges { padding-left: 0; } }
+  .badge { font-family: var(--font-d); font-size: 11px; padding: 2px 8px; align-self: flex-start; letter-spacing: 0.05em; }
+  .badge.tw { color: var(--warn); border-bottom: 1px solid var(--warn); }
+  .badge.ngss { color: #6db5e5; border-bottom: 1px solid #6db5e5; }
+  .badge.ib { color: var(--gold); border-bottom: 1px solid var(--gold); }
+  .ct { color: var(--light-sub); font-size: 0.86rem; margin-top: 2px; font-style: italic; }
+
+  /* SWATCH */
+  .swatch { padding: 30px 24px; background: var(--black); border-top: 1px solid rgba(201,168,106,0.2); }
+  .swatch h4 { font-family: var(--font-d); font-size: 11px; color: var(--gold); margin-bottom: 18px; letter-spacing: 0.3em; text-align: center; }
+  .palette { display: grid; grid-template-columns: repeat(4, 1fr); gap: 6px; max-width: 360px; margin: 0 auto; }
+  .swatch-cell { aspect-ratio: 1; display: flex; flex-direction: column; align-items: center; justify-content: center; font-family: var(--font-d); font-size: 9px; }
+  .sw-black { background: var(--black); color: var(--gold); border: 1px solid rgba(201,168,106,0.3); }
+  .sw-grain { background: var(--grain); color: var(--light); }
+  .sw-gold { background: var(--gold); color: var(--black); }
+  .sw-warn { background: var(--warn); color: var(--black); }
+</style>
+</head>
+<body>
+<div class="nav"><a href="./j.html">← J</a><span>OPTION K · DOCUMENTARY</span><a href="./index.html">回 →</a></div>
+
+<section class="hero">
+  <div class="hero-vol">— A FIVE-PART STUDY · 2026 SUMMER —</div>
+  <h1 class="hero-title">
+    <em>Five Marvels</em>
+    <br>of the Insect World
+  </h1>
+  <p class="hero-sub">— A field documentary, episode by episode. —</p>
+  <div class="hero-meta">
+    <span><strong>5</strong> EPISODES</span>
+    <span><strong>10</strong> EXHIBITS</span>
+    <span><strong>6-12</strong> YR</span>
+  </div>
+</section>
+
+<div class="subtitle-bar">
+  <em>「我們以為熟悉昆蟲，</em><br>
+  <em>事實上連牠們的能力一半都還沒看清楚。」</em>
+</div>
+
+<section class="day">
+  <div class="day-cover">
+    <div class="ep">EPISODE 02</div>
+    <div class="runtime">RUN: 6h 30m</div>
+    <h3>Of Light and Sound</h3>
+    <div class="codename"><em>Lampyridae &amp; Cicadidae</em> — 螢火蟲與蟬</div>
+    <p class="brief">在生物的演化裡，光與聲音是兩種最古老的訊號。本集從化學發光的試管實驗，到聲譜儀拆解蟬鳴頻譜——學員以科學家的方法接近這兩種能力的本質。</p>
+  </div>
+</section>
+
+<section class="lessons">
+  <div class="lbl">— EPISODE 02 · CHAPTERS —</div>
+  <div class="lesson">
+    <div class="lesson-head"><div class="lesson-idx">CH 01</div><div class="lesson-name">化學發光實驗</div></div>
+    <p class="lesson-desc">調配冷光試劑（魯米諾＋過氧化氫＋催化劑）。在黑暗中讓試管發光，驗證螢火蟲的發光效率為何是 LED 的 10 倍——這是地球上最古老的「冷光科技」。</p>
+    <div class="badges">
+      <div><span class="badge tw">INa-III-7</span><p class="ct">化學反應的能量轉換</p></div>
+      <div><span class="badge ngss">NGSS 5-PS1-2</span><p class="ct">化學反應與能量守恆</p></div>
+      <div><span class="badge ib">IB How-World-Works</span><p class="ct">為什麼生物能製造光</p></div>
+    </div>
+  </div>
+  <div class="lesson">
+    <div class="lesson-head"><div class="lesson-idx">CH 02</div><div class="lesson-name">蟬鳴頻譜分析</div></div>
+    <p class="lesson-desc">app 錄下 3 種台灣蟬的鳴叫，聲譜儀對比頻率與聲壓——以科學方法辨識物種，學會聽懂蟬如何用身體製造這個世界的聲音之一。</p>
+  </div>
+</section>
+
+<section class="swatch">
+  <h4>— PALETTE —</h4>
+  <div class="palette">
+    <div class="swatch-cell sw-black">CINEMA<br>0a0a0a</div>
+    <div class="swatch-cell sw-grain">GRAIN<br>232323</div>
+    <div class="swatch-cell sw-gold">GOLD<br>c9a86a</div>
+    <div class="swatch-cell sw-warn">WARN<br>e85e2a</div>
+  </div>
+</section>
+
+<div class="nav"><a href="./j.html">← J</a><span>SAMPLE END · TAP TO 回</span><a href="./index.html">回 →</a></div>
+</body>
+</html>
