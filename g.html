@@ -1,0 +1,175 @@
+<!doctype html>
+<html lang="zh-Hant">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Option G · Power Cards</title>
+<link href="https://fonts.googleapis.com/css2?family=Bungee&family=Fredoka:wght@500;700&family=Noto+Sans+TC:wght@400;500;700&family=Space+Mono:wght@400&display=swap" rel="stylesheet">
+<style>
+  :root {
+    --bg: #fffbf0;
+    --bg-2: #fff5d6;
+    --ink: #2a2438;
+    --ink-sub: #5a5470;
+    --c-perception: #5b9aff;
+    --c-light: #ff9c4a;
+    --c-flight: #56d4ff;
+    --c-time: #b86fff;
+    --c-build: #ff5e8a;
+    --gold: #ffc94a;
+    --font-h: "Bungee", "Fredoka", sans-serif;
+    --font-b: "Fredoka", "Noto Sans TC", sans-serif;
+    --font-d: "Space Mono", monospace;
+  }
+  * { box-sizing: border-box; margin: 0; padding: 0; }
+  body { font-family: var(--font-b); color: var(--ink); background: var(--bg); line-height: 1.6; }
+  .nav { position: sticky; top: 0; z-index: 10; background: var(--ink); color: var(--bg); padding: 10px 16px; display: flex; justify-content: space-between; align-items: center; font-family: var(--font-d); font-size: 11px; letter-spacing: 0.18em; }
+  .nav a { color: var(--gold); text-decoration: none; }
+
+  /* HERO */
+  .hero { padding: 32px 16px 48px; text-align: center; background:
+      radial-gradient(circle at 80% 10%, rgba(91,154,255,0.15), transparent 50%),
+      radial-gradient(circle at 10% 90%, rgba(255,94,138,0.15), transparent 50%),
+      var(--bg);
+  }
+  .hero-banner { display: inline-block; background: var(--ink); color: var(--gold); padding: 6px 14px; font-family: var(--font-d); font-size: 11px; letter-spacing: 0.2em; transform: rotate(-2deg); margin-bottom: 18px; }
+  .hero h1 { font-family: var(--font-h); font-size: 2.4rem; line-height: 1.05; margin-bottom: 12px; color: var(--ink); }
+  .hero h1 .pop {
+    background: linear-gradient(135deg, var(--c-light), var(--c-build));
+    -webkit-background-clip: text; background-clip: text; -webkit-text-fill-color: transparent;
+  }
+  .hero .lead { color: var(--ink-sub); font-size: 0.95rem; margin-bottom: 8px; }
+
+  .card-stack { display: grid; grid-template-columns: repeat(2, 1fr); gap: 10px; margin: 28px auto 0; max-width: 360px; }
+  .ability-mini {
+    aspect-ratio: 3/4; border-radius: 10px;
+    display: flex; flex-direction: column; align-items: center; justify-content: center;
+    color: #fff; font-family: var(--font-h); font-size: 0.9rem; padding: 14px 8px;
+    box-shadow: 0 4px 12px rgba(42,36,56,0.15);
+    text-align: center;
+  }
+  .ability-mini .lvl { font-family: var(--font-d); font-size: 9px; opacity: 0.85; margin-bottom: 4px; letter-spacing: 0.2em; }
+  .ability-mini .name { font-size: 0.95rem; line-height: 1.2; }
+  .ability-mini .ico { font-size: 2rem; margin: 6px 0 8px; }
+  .am-1 { background: linear-gradient(135deg, var(--c-perception), #2d5fb8); }
+  .am-2 { background: linear-gradient(135deg, var(--c-light), #c45a00); }
+  .am-3 { background: linear-gradient(135deg, var(--c-flight), #1a8db8); }
+  .am-4 { background: linear-gradient(135deg, var(--c-time), #6b3acc); }
+  .am-5 { background: linear-gradient(135deg, var(--c-build), #c93060); grid-column: span 2; aspect-ratio: 6/4; }
+
+  /* DAY COVER — full ability card */
+  .day { padding: 36px 16px; background: var(--bg-2); }
+  .ability-card {
+    background: linear-gradient(135deg, var(--c-light) 0%, #c45a00 100%);
+    color: #fff; border-radius: 16px; overflow: hidden;
+    box-shadow: 0 8px 24px rgba(196,90,0,0.3);
+    position: relative;
+  }
+  .ability-card::before {
+    content: ""; position: absolute; inset: 6px; border: 2px dashed rgba(255,255,255,0.4); border-radius: 12px; pointer-events: none;
+  }
+  .ability-card .header { padding: 16px 20px 0; display: flex; justify-content: space-between; align-items: center; }
+  .ability-card .lvl-badge { background: rgba(0,0,0,0.25); padding: 4px 10px; font-family: var(--font-d); font-size: 11px; letter-spacing: 0.15em; border-radius: 12px; }
+  .ability-card .rarity { font-family: var(--font-h); font-size: 0.9rem; }
+  .ability-card .ico-area { padding: 24px 20px 8px; text-align: center; }
+  .ability-card .ico-area .big-ico { font-size: 5rem; filter: drop-shadow(0 4px 12px rgba(0,0,0,0.3)); }
+  .ability-card .body-area { background: rgba(255,255,255,0.95); color: var(--ink); padding: 20px 22px; }
+  .ability-card h3 { font-family: var(--font-h); font-size: 1.5rem; line-height: 1.2; margin-bottom: 6px; color: var(--ink); }
+  .ability-card .codename { font-family: var(--font-d); font-size: 11px; color: var(--c-light); letter-spacing: 0.1em; margin-bottom: 12px; }
+  .ability-card .brief { font-size: 0.92rem; color: var(--ink-sub); }
+
+  /* LESSON */
+  .lessons { padding: 28px 14px; background: var(--bg); }
+  .lessons .lbl { font-family: var(--font-d); font-size: 10px; color: var(--c-light); margin-bottom: 14px; letter-spacing: 0.2em; text-align: center; }
+  .lesson { background: #fff; border-radius: 14px; padding: 16px 18px; margin-bottom: 12px; box-shadow: 0 3px 14px rgba(42,36,56,0.08); border: 2px solid transparent; }
+  .lesson:hover { border-color: var(--c-light); }
+  .lesson-head { display: flex; align-items: center; gap: 12px; margin-bottom: 10px; }
+  .lesson-idx { background: linear-gradient(135deg, var(--c-light), #c45a00); color: #fff; font-family: var(--font-h); font-size: 1rem; width: 36px; height: 36px; border-radius: 50%; display: flex; align-items: center; justify-content: center; flex-shrink: 0; box-shadow: 0 2px 6px rgba(196,90,0,0.3); }
+  .lesson-name { font-family: var(--font-h); font-size: 1.1rem; color: var(--ink); }
+  .lesson-desc { font-size: 0.92rem; color: var(--ink-sub); margin-bottom: 12px; }
+  .badges { display: flex; flex-direction: column; gap: 8px; margin-top: 12px; padding-top: 12px; border-top: 2px dashed rgba(42,36,56,0.1); }
+  .badge { font-family: var(--font-d); font-size: 11px; padding: 4px 10px; border-radius: 14px; align-self: flex-start; font-weight: 600; }
+  .badge.tw { background: var(--c-build); color: #fff; }
+  .badge.ngss { background: var(--c-perception); color: #fff; }
+  .badge.ib { background: var(--c-flight); color: #fff; }
+  .ct { color: var(--ink-sub); font-size: 0.86rem; margin-top: 2px; }
+
+  /* SWATCH */
+  .swatch { padding: 28px 16px; background: var(--ink); color: #fff; }
+  .swatch h4 { font-family: var(--font-d); font-size: 11px; color: var(--gold); margin-bottom: 14px; letter-spacing: 0.2em; text-align: center; }
+  .palette { display: grid; grid-template-columns: repeat(5, 1fr); gap: 6px; }
+  .swatch-cell { aspect-ratio: 1; display: flex; flex-direction: column; align-items: center; justify-content: center; font-family: var(--font-d); font-size: 8px; color: #fff; border-radius: 8px; }
+  .sw-1 { background: var(--c-perception); }
+  .sw-2 { background: var(--c-light); }
+  .sw-3 { background: var(--c-flight); color: var(--ink); }
+  .sw-4 { background: var(--c-time); }
+  .sw-5 { background: var(--c-build); }
+</style>
+</head>
+<body>
+<div class="nav"><a href="./f.html">← F</a><span>OPTION G · POWER CARDS</span><a href="./index.html">回 →</a></div>
+
+<section class="hero">
+  <div class="hero-banner">⚡ COLLECT 5 ABILITIES ⚡</div>
+  <h1>
+    解鎖<span class="pop">5 種昆蟲</span>
+    <br>超能力收藏卡！
+  </h1>
+  <p class="lead">5 天 5 張卡，每張卡都有獨特的能力 + 專屬實驗。</p>
+  <p class="lead">10 件研究員作品全部帶回家！</p>
+
+  <div class="card-stack">
+    <div class="ability-mini am-1"><div class="lvl">DAY 1</div><div class="ico">👀</div><div class="name">超級感知</div></div>
+    <div class="ability-mini am-2"><div class="lvl">DAY 2</div><div class="ico">💡</div><div class="name">聲波 × 冷光</div></div>
+    <div class="ability-mini am-3"><div class="lvl">DAY 3</div><div class="ico">🪽</div><div class="name">反重力飛行</div></div>
+    <div class="ability-mini am-4"><div class="lvl">DAY 4</div><div class="ico">⏳</div><div class="name">時間旅行</div></div>
+    <div class="ability-mini am-5"><div class="lvl">DAY 5</div><div class="ico">🏗️</div><div class="name">超級建築</div></div>
+  </div>
+</section>
+
+<section class="day">
+  <div class="ability-card">
+    <div class="header">
+      <span class="lvl-badge">ABILITY · 02</span>
+      <span class="rarity">★★★★</span>
+    </div>
+    <div class="ico-area"><div class="big-ico">💡</div></div>
+    <div class="body-area">
+      <h3>聲波 × 冷光</h3>
+      <div class="codename">codename · 螢火蟲與蟬</div>
+      <p class="brief">「螢火蟲為什麼會發光？蟬為什麼那麼大聲？」今天解鎖第 2 張能力卡！動手做化學發光實驗，學會用聲譜儀分析蟬鳴。</p>
+    </div>
+  </div>
+</section>
+
+<section class="lessons">
+  <div class="lbl">⚡ DAY 2 LESSONS ⚡</div>
+  <div class="lesson">
+    <div class="lesson-head"><div class="lesson-idx">1</div><div class="lesson-name">化學發光實驗</div></div>
+    <p class="lesson-desc">調配冷光試劑（魯米諾＋過氧化氫＋催化劑），讓試管在黑暗中發光！驗證螢火蟲為什麼比 LED 還省電。</p>
+    <div class="badges">
+      <div><span class="badge tw">INa-III-7</span><p class="ct">化學反應的能量轉換</p></div>
+      <div><span class="badge ngss">NGSS 5-PS1-2</span><p class="ct">化學反應與能量守恆</p></div>
+      <div><span class="badge ib">IB How-World-Works</span><p class="ct">為什麼生物能製造光</p></div>
+    </div>
+  </div>
+  <div class="lesson">
+    <div class="lesson-head"><div class="lesson-idx">2</div><div class="lesson-name">蟬鳴頻譜分析</div></div>
+    <p class="lesson-desc">app 錄下 3 種台灣蟬鳴叫，聲譜儀對比頻率與聲壓——以科學方法辨識物種。</p>
+  </div>
+</section>
+
+<section class="swatch">
+  <h4>⚡ ABILITY COLORS ⚡</h4>
+  <div class="palette">
+    <div class="swatch-cell sw-1">PERCEPT</div>
+    <div class="swatch-cell sw-2">LIGHT</div>
+    <div class="swatch-cell sw-3">FLIGHT</div>
+    <div class="swatch-cell sw-4">TIME</div>
+    <div class="swatch-cell sw-5">BUILD</div>
+  </div>
+</section>
+
+<div class="nav"><a href="./f.html">← F</a><span>SAMPLE END · TAP TO 回</span><a href="./index.html">回 →</a></div>
+</body>
+</html>

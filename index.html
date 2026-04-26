@@ -6,46 +6,82 @@
 <title>SEC 昆蟲課 視覺方向 Demo</title>
 <style>
   * { box-sizing: border-box; margin: 0; padding: 0; }
-  body { font-family: "Heiti TC", "Microsoft JhengHei", sans-serif; background: #f7f3e8; color: #2a2a2a; padding: 32px 20px; line-height: 1.6; }
-  h1 { font-size: 1.6rem; margin-bottom: 8px; color: #355e3b; }
-  .lead { color: #666; margin-bottom: 32px; font-size: 0.95rem; }
-  .opt { display: block; background: #fff; border: 1px solid #ddd; border-radius: 8px; padding: 20px; margin-bottom: 16px; text-decoration: none; color: inherit; box-shadow: 0 2px 8px rgba(0,0,0,0.04); }
-  .opt h2 { font-size: 1.2rem; margin-bottom: 6px; }
-  .opt .tag { font-family: "Special Elite", monospace; font-size: 11px; letter-spacing: 0.2em; text-transform: uppercase; opacity: 0.6; margin-bottom: 8px; display: block; }
-  .opt p { font-size: 0.92rem; color: #555; }
+  body { font-family: "Heiti TC", "Microsoft JhengHei", sans-serif; background: #f7f3e8; color: #2a2a2a; padding: 28px 18px 40px; line-height: 1.6; }
+  h1 { font-size: 1.5rem; margin-bottom: 6px; color: #355e3b; }
+  .lead { color: #666; margin-bottom: 22px; font-size: 0.92rem; }
+  .opt { display: block; background: #fff; border: 1px solid #ddd; border-radius: 8px; padding: 16px 18px; margin-bottom: 12px; text-decoration: none; color: inherit; box-shadow: 0 2px 6px rgba(0,0,0,0.04); }
+  .opt h2 { font-size: 1.1rem; margin-bottom: 4px; }
+  .opt .tag { font-family: "Special Elite", monospace; font-size: 10px; letter-spacing: 0.18em; text-transform: uppercase; opacity: 0.6; margin-bottom: 6px; display: block; }
+  .opt p { font-size: 0.88rem; color: #555; }
   .opt-a { border-left: 4px solid #355e3b; }
-  .opt-b { border-left: 4px solid #00d4ff; }
+  .opt-b { border-left: 4px solid #00d4ff; box-shadow: 0 4px 14px rgba(0,212,255,0.18); }
+  .opt-b .liked { display: inline-block; background: #00d4ff; color: #0e1b2c; padding: 2px 8px; border-radius: 10px; font-family: "Special Elite", monospace; font-size: 9px; letter-spacing: 0.15em; margin-left: 6px; vertical-align: middle; }
   .opt-c { border-left: 4px solid #d4a447; }
-  .footer { margin-top: 32px; font-size: 0.85rem; color: #888; text-align: center; line-height: 1.8; }
-  .footer a { color: #355e3b; }
+  .opt-d { border-left: 4px solid #e87530; }
+  .opt-e { border-left: 4px solid #33ff66; }
+  .opt-f { border-left: 4px solid #ff7af0; }
+  .opt-g { border-left: 4px solid #ff5e8a; }
+  .group-label { font-family: "Special Elite", monospace; font-size: 11px; letter-spacing: 0.2em; color: #888; text-transform: uppercase; margin: 22px 0 10px; }
+  .group-label.first { margin-top: 8px; }
+  .footer { margin-top: 28px; font-size: 0.82rem; color: #888; text-align: center; line-height: 1.8; padding-top: 16px; border-top: 1px dashed #ccc; }
 </style>
 </head>
 <body>
 
-<h1>🐛 SEC 昆蟲課 視覺方向 demo</h1>
-<p class="lead">3 個視覺方向，每個展示 hero / dayCover / lesson card 三個核心 section 的風格示意。</p>
+<h1>🐛 SEC 昆蟲課 視覺 demo</h1>
+<p class="lead">7 個方向。B 是你說「挺好」的，D/E 是 B 的近親變奏，F/G 跳離但保留能力解鎖框架。</p>
+
+<div class="group-label first">▸ 第一輪 (A/B/C)</div>
 
 <a class="opt opt-a" href="./a.html">
   <span class="tag">Option A</span>
   <h2>Field Lab Notebook</h2>
-  <p>研究員野外實驗筆記｜米色紙底 + 標本綠 + 琥珀金｜學院氣質</p>
+  <p>研究員野外實驗筆記｜米色紙底 + 標本綠 + 琥珀金</p>
 </a>
 
 <a class="opt opt-b" href="./b.html">
-  <span class="tag">Option B</span>
+  <span class="tag">Option B <span class="liked">★ YOUR PICK</span></span>
   <h2>Detective Spec Sheet</h2>
-  <p>超能力偵測檔案｜深空藍 + 螢光青 + 警示橘｜遊戲化動感</p>
+  <p>超能力偵測檔案｜深空藍 + 螢光青 + 警示橘</p>
 </a>
 
 <a class="opt opt-c" href="./c.html">
   <span class="tag">Option C</span>
   <h2>Microscope Atlas</h2>
-  <p>微觀世界圖鑑｜暖白 + 葉脈金 + 翅膀虹彩｜沉浸視覺美</p>
+  <p>微觀世界圖鑑｜暖白 + 葉脈金 + 翅膀虹彩</p>
+</a>
+
+<div class="group-label">▸ 第二輪：B 的近親變奏</div>
+
+<a class="opt opt-d" href="./d.html">
+  <span class="tag">Option D</span>
+  <h2>Field Recon · 紀實偵察</h2>
+  <p>軍事偵察手冊感｜迷彩綠 + 警示橙｜少 sci-fi 多紀實</p>
+</a>
+
+<a class="opt opt-e" href="./e.html">
+  <span class="tag">Option E</span>
+  <h2>Insect OS · 終端機</h2>
+  <p>retro hacker terminal｜黑底螢綠單色｜純 monospace 極致科技</p>
+</a>
+
+<div class="group-label">▸ 第二輪：跳離 B 但保留能力解鎖</div>
+
+<a class="opt opt-f" href="./f.html">
+  <span class="tag">Option F</span>
+  <h2>Bioluminescence · 暗夜螢光</h2>
+  <p>深紫夜底 + 多彩螢光｜呼應第 2 天「冷光」核心</p>
+</a>
+
+<a class="opt opt-g" href="./g.html">
+  <span class="tag">Option G</span>
+  <h2>Power Cards · 收藏卡</h2>
+  <p>寶可夢風能力卡｜5 張卡 5 種顏色｜最 fun for kids</p>
 </a>
 
 <p class="footer">
-  選好方向後傳訊回去說「A / B / C」即可。<br>
-  此 demo 是視覺風格示意，正式上線會有完整 16 sections。
+  選好回我「{字母}」即可。<br>
+  也可以說「B 但配色換 D 的迷彩」之類 mix-and-match。
 </p>
 
 </body>

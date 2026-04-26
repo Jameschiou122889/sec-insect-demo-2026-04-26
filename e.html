@@ -1,0 +1,162 @@
+<!doctype html>
+<html lang="zh-Hant">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Option E · Insect OS Terminal</title>
+<link href="https://fonts.googleapis.com/css2?family=VT323&family=IBM+Plex+Mono:wght@400;600&family=Noto+Sans+TC:wght@400;500&display=swap" rel="stylesheet">
+<style>
+  :root {
+    --bg: #0a0d0a;
+    --bg-2: #121712;
+    --green: #33ff66;
+    --green-dim: #22aa44;
+    --amber: #ffb000;
+    --text: #d8e6d8;
+    --text-sub: #6a8a6a;
+    --font-t: "VT323", "IBM Plex Mono", monospace;
+    --font-d: "IBM Plex Mono", monospace;
+    --font-b: "Noto Sans TC", sans-serif;
+  }
+  * { box-sizing: border-box; margin: 0; padding: 0; }
+  body { font-family: var(--font-b); color: var(--text); background: var(--bg); line-height: 1.6;
+    background-image:
+      repeating-linear-gradient(0deg, rgba(51,255,102,0.025) 0 1px, transparent 1px 3px); }
+  .nav { position: sticky; top: 0; z-index: 10; background: var(--bg-2); color: var(--green); padding: 10px 16px; display: flex; justify-content: space-between; align-items: center; font-family: var(--font-d); font-size: 11px; letter-spacing: 0.18em; border-bottom: 1px solid var(--green-dim); }
+  .nav a { color: var(--amber); text-decoration: none; }
+
+  /* HERO — terminal boot */
+  .hero { padding: 32px 16px 48px; }
+  .terminal { font-family: var(--font-d); font-size: 13px; color: var(--green); }
+  .terminal .prompt { color: var(--green-dim); }
+  .terminal .cmd { color: var(--text); }
+  .terminal .out { color: var(--text-sub); margin-bottom: 8px; }
+  .terminal .ok { color: var(--green); }
+  .terminal .warn { color: var(--amber); }
+  .blink { animation: blink 1s step-end infinite; }
+  @keyframes blink { 50% { opacity: 0; } }
+  .hero-photo {
+    margin: 24px 0; min-height: 180px; border: 1px solid var(--green-dim); position: relative;
+    background:
+      repeating-linear-gradient(0deg, rgba(51,255,102,0.07) 0 1px, transparent 1px 4px),
+      linear-gradient(135deg, var(--bg-2) 0%, var(--bg) 100%);
+    display: flex; align-items: center; justify-content: center; overflow: hidden;
+  }
+  .hero-photo::before { content: "█▓▒░"; font-family: var(--font-t); font-size: 4rem; color: var(--green); letter-spacing: 0.1em; opacity: 0.4; }
+  .hero-photo::after { content: "[ render: ASCII fallback ]"; position: absolute; bottom: 8px; left: 12px; font-family: var(--font-d); font-size: 10px; color: var(--green-dim); }
+  .hero h1 { font-family: var(--font-t); font-size: 2.6rem; line-height: 1.05; color: var(--green); margin-bottom: 12px; text-shadow: 0 0 12px rgba(51,255,102,0.4); }
+  .hero h1 span { display: block; }
+  .hero h1 span:nth-child(2) { color: var(--amber); font-size: 2rem; }
+  .hero .lead { color: var(--text-sub); font-size: 0.92rem; margin-bottom: 8px; }
+  .modules { margin-top: 20px; padding: 12px; border: 1px solid var(--green-dim); font-family: var(--font-d); font-size: 12px; }
+  .modules .row { color: var(--text-sub); margin-bottom: 4px; }
+  .modules .row .ok { color: var(--green); }
+  .modules .row .pending { color: var(--amber); }
+
+  /* DAY — ability module */
+  .day { padding: 32px 16px; background: var(--bg); }
+  .day-cover {
+    background: var(--bg-2); border: 1px solid var(--green); padding: 22px 22px;
+    box-shadow: 0 0 0 4px var(--bg), 0 0 0 5px rgba(51,255,102,0.2);
+    position: relative;
+  }
+  .day-cover::before { content: "$ ./load_module 002"; position: absolute; top: -10px; left: 12px; background: var(--bg); padding: 0 8px; font-family: var(--font-d); font-size: 11px; color: var(--green-dim); }
+  .day-cover .id { font-family: var(--font-d); font-size: 11px; color: var(--green); letter-spacing: 0.1em; margin-bottom: 10px; }
+  .day-cover h3 { font-family: var(--font-t); font-size: 2rem; line-height: 1.1; color: var(--text); margin-bottom: 6px; }
+  .day-cover .codename { font-family: var(--font-d); font-size: 11px; color: var(--amber); margin-bottom: 14px; }
+  .day-cover .brief { color: var(--text-sub); font-size: 0.9rem; }
+
+  /* LESSON */
+  .lessons { padding: 24px 12px; }
+  .lessons .lbl { font-family: var(--font-d); font-size: 10px; color: var(--green-dim); margin-bottom: 12px; letter-spacing: 0.2em; }
+  .lesson { background: var(--bg-2); border: 1px solid var(--green-dim); border-left: 3px solid var(--green); padding: 14px 16px; margin-bottom: 10px; position: relative; }
+  .lesson-head { display: flex; align-items: center; gap: 10px; margin-bottom: 8px; }
+  .lesson-idx { font-family: var(--font-t); font-size: 1.4rem; color: var(--green); width: 28px; text-align: center; flex-shrink: 0; }
+  .lesson-idx::before { content: ">"; }
+  .lesson-name { font-family: var(--font-d); font-weight: 600; font-size: 1.05rem; color: var(--text); }
+  .lesson-desc { font-size: 0.9rem; color: var(--text-sub); margin-bottom: 12px; padding-left: 18px; border-left: 1px dashed rgba(51,255,102,0.2); }
+  .badges { display: flex; flex-direction: column; gap: 6px; margin-top: 12px; padding-top: 10px; border-top: 1px dashed rgba(51,255,102,0.2); font-family: var(--font-d); font-size: 12px; }
+  .badge-row { color: var(--text-sub); }
+  .badge-row .badge.tw { color: #ff8888; }
+  .badge-row .badge.ngss { color: #88c0ff; }
+  .badge-row .badge.ib { color: var(--green); }
+
+  /* SWATCH */
+  .swatch { padding: 22px 16px; background: var(--bg-2); border-top: 1px solid var(--green-dim); }
+  .swatch h4 { font-family: var(--font-d); font-size: 11px; color: var(--green); margin-bottom: 14px; letter-spacing: 0.2em; }
+  .palette { display: grid; grid-template-columns: repeat(4, 1fr); gap: 8px; }
+  .swatch-cell { aspect-ratio: 1; display: flex; flex-direction: column; align-items: center; justify-content: center; font-family: var(--font-d); font-size: 9px; border: 1px solid rgba(255,255,255,0.1); }
+  .sw-bg { background: var(--bg); color: var(--green); }
+  .sw-green { background: var(--green); color: var(--bg); }
+  .sw-amber { background: var(--amber); color: var(--bg); }
+  .sw-text { background: var(--text); color: var(--bg); }
+</style>
+</head>
+<body>
+<div class="nav"><a href="./d.html">← D</a><span>OPTION E · INSECT OS</span><a href="./f.html">F →</a></div>
+
+<section class="hero">
+  <div class="terminal">
+    <div class="out"><span class="prompt">SEC@field:~$</span> <span class="cmd">./insect_os --boot</span></div>
+    <div class="out"><span class="ok">[OK]</span> field unit detected: 6-12 yr</div>
+    <div class="out"><span class="ok">[OK]</span> mission brief loaded: 5 days / 5 abilities</div>
+    <div class="out"><span class="warn">[--]</span> abilities pending unlock<span class="blink">_</span></div>
+  </div>
+
+  <div class="hero-photo"></div>
+
+  <h1>
+    <span>UNLOCK_5</span>
+    <span>insect.abilities</span>
+  </h1>
+  <p class="lead">5 modules. 10 artifacts. 1 field manual.</p>
+  <p class="lead">Boot the OS. Run the experiments. Decompile the data.</p>
+
+  <div class="modules">
+    <div class="row"><span class="ok">[●]</span> ABILITY-001 :: super_perception .... <span class="ok">UNLOCKED</span></div>
+    <div class="row"><span class="pending">[○]</span> ABILITY-002 :: bioluminescence ..... <span class="pending">DAY 2</span></div>
+    <div class="row"><span class="pending">[○]</span> ABILITY-003 :: anti_gravity ......... <span class="pending">DAY 3</span></div>
+    <div class="row"><span class="pending">[○]</span> ABILITY-004 :: time_travel .......... <span class="pending">DAY 4</span></div>
+    <div class="row"><span class="pending">[○]</span> ABILITY-005 :: super_architect ...... <span class="pending">DAY 5</span></div>
+  </div>
+</section>
+
+<section class="day">
+  <div class="day-cover">
+    <div class="id">// ABILITY-002 · BIO_LUMINESCENCE.MOD</div>
+    <h3>SOUND × COLD_LIGHT</h3>
+    <div class="codename">$ source /day2/firefly_cicada.sh</div>
+    <p class="brief">module loaded — 螢火蟲與蟬的化學發光 + 聲波。執行單元：化學試劑重現 + 聲譜分析。預期 output: 1 個分析報告，1 個發光樣本。</p>
+  </div>
+</section>
+
+<section class="lessons">
+  <div class="lbl">// DAY-002 · UNIT.LIST</div>
+  <div class="lesson">
+    <div class="lesson-head"><div class="lesson-idx">1</div><div class="lesson-name">chem_light_replication</div></div>
+    <p class="lesson-desc">調配冷光試劑（魯米諾＋過氧化氫＋催化劑）；驗證螢火蟲發光效率為何是 LED 的 10 倍。</p>
+    <div class="badges">
+      <div class="badge-row"><span class="badge tw">tw.INa-III-7</span> = 化學反應的能量轉換</div>
+      <div class="badge-row"><span class="badge ngss">us.ngss.5-PS1-2</span> = 化學反應與能量守恆</div>
+      <div class="badge-row"><span class="badge ib">ib.HOW_WORLD_WORKS</span> = 為什麼生物能製造光</div>
+    </div>
+  </div>
+  <div class="lesson">
+    <div class="lesson-head"><div class="lesson-idx">2</div><div class="lesson-name">cicada_spectrum_analysis</div></div>
+    <p class="lesson-desc">app 錄 3 種台灣蟬，聲譜儀對比頻率聲壓——科學辨識物種。</p>
+  </div>
+</section>
+
+<section class="swatch">
+  <h4>// COLOR.MAP</h4>
+  <div class="palette">
+    <div class="swatch-cell sw-bg">VOID<br>0a0d0a</div>
+    <div class="swatch-cell sw-green">PHOSPHOR<br>33ff66</div>
+    <div class="swatch-cell sw-amber">AMBER<br>ffb000</div>
+    <div class="swatch-cell sw-text">DATA<br>d8e6d8</div>
+  </div>
+</section>
+
+<div class="nav"><a href="./d.html">← D</a><span>SAMPLE END · TAP F FOR NEXT</span><a href="./f.html">F →</a></div>
+</body>
+</html>

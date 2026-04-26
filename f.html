@@ -1,0 +1,167 @@
+<!doctype html>
+<html lang="zh-Hant">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Option F · Bioluminescence</title>
+<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@400;700&family=Space+Mono:wght@400&family=Noto+Sans+TC:wght@400;500&display=swap" rel="stylesheet">
+<style>
+  :root {
+    --bg: #0c0a1a;
+    --bg-2: #15102b;
+    --glow-c: #00ffd1;
+    --glow-g: #56ff7a;
+    --glow-p: #ff7af0;
+    --glow-y: #fffd9c;
+    --text: #e8e4ff;
+    --text-sub: #9d96c9;
+    --font-h: "Cormorant Garamond", "Noto Sans TC", serif;
+    --font-d: "Space Mono", monospace;
+    --font-b: "Noto Sans TC", sans-serif;
+  }
+  * { box-sizing: border-box; margin: 0; padding: 0; }
+  body { font-family: var(--font-b); color: var(--text); background: var(--bg); line-height: 1.7;
+    background-image:
+      radial-gradient(ellipse 60% 40% at 80% 10%, rgba(0,255,209,0.07), transparent 60%),
+      radial-gradient(ellipse 50% 30% at 20% 80%, rgba(255,122,240,0.06), transparent 60%); }
+  .nav { position: sticky; top: 0; z-index: 10; background: rgba(12,10,26,0.92); color: var(--glow-c); padding: 10px 16px; display: flex; justify-content: space-between; align-items: center; font-family: var(--font-d); font-size: 11px; letter-spacing: 0.18em; backdrop-filter: blur(8px); border-bottom: 1px solid rgba(0,255,209,0.2); }
+  .nav a { color: var(--glow-p); text-decoration: none; }
+
+  /* HERO */
+  .hero { padding: 40px 20px 56px; position: relative; }
+  .hero-photo {
+    margin: 24px 0 28px; min-height: 220px; border-radius: 8px; position: relative;
+    background:
+      radial-gradient(circle at 30% 60%, rgba(0,255,209,0.4) 0, transparent 25%),
+      radial-gradient(circle at 70% 30%, rgba(255,122,240,0.35) 0, transparent 30%),
+      radial-gradient(circle at 50% 80%, rgba(86,255,122,0.3) 0, transparent 25%),
+      linear-gradient(135deg, var(--bg-2) 0%, var(--bg) 100%);
+    box-shadow: 0 0 40px rgba(0,255,209,0.15);
+    display: flex; align-items: center; justify-content: center; overflow: hidden;
+  }
+  .hero-photo::before {
+    content: "✨"; font-size: 4.5rem; opacity: 0.7;
+    filter: drop-shadow(0 0 16px var(--glow-c)) drop-shadow(0 0 24px var(--glow-p));
+  }
+  .hero-photo::after { content: "Hero · 螢火蟲森林夜光 · 拍攝中"; position: absolute; bottom: 12px; left: 16px; font-family: var(--font-d); font-size: 10px; color: rgba(255,255,255,0.7); letter-spacing: 0.15em; }
+  .hero-kicker { font-family: var(--font-d); font-size: 11px; color: var(--glow-c); letter-spacing: 0.25em; margin-bottom: 14px; }
+  .hero h1 {
+    font-family: var(--font-h); font-size: 2.2rem; line-height: 1.25; font-weight: 700;
+    margin-bottom: 18px; letter-spacing: -0.01em;
+  }
+  .hero h1 em { font-style: italic; color: var(--glow-c); text-shadow: 0 0 16px rgba(0,255,209,0.4); }
+  .hero h1 .pink { color: var(--glow-p); text-shadow: 0 0 16px rgba(255,122,240,0.4); }
+  .hero .lead { color: var(--text-sub); font-size: 0.95rem; margin-bottom: 8px; }
+  .signature { display: inline-block; margin-top: 18px; padding: 6px 14px; border: 1px solid rgba(0,255,209,0.4); color: var(--glow-c); font-family: var(--font-d); font-size: 10px; letter-spacing: 0.2em; border-radius: 16px; }
+
+  /* DAY COVER — glowing card */
+  .day { padding: 36px 16px; }
+  .day-cover {
+    border-radius: 10px; padding: 28px 24px; position: relative;
+    background:
+      radial-gradient(circle at 70% 0%, rgba(86,255,122,0.18) 0, transparent 50%),
+      radial-gradient(circle at 0% 100%, rgba(0,255,209,0.15) 0, transparent 60%),
+      linear-gradient(135deg, var(--bg-2) 0%, #1a0e2c 100%);
+    box-shadow: 0 0 0 1px rgba(0,255,209,0.3), 0 0 30px rgba(0,255,209,0.15), inset 0 1px 0 rgba(255,255,255,0.05);
+  }
+  .day-cover .id { font-family: var(--font-d); font-size: 11px; color: var(--glow-g); letter-spacing: 0.18em; margin-bottom: 12px; text-shadow: 0 0 10px rgba(86,255,122,0.4); }
+  .day-cover h3 { font-family: var(--font-h); font-size: 1.9rem; line-height: 1.2; font-weight: 700; margin-bottom: 6px; }
+  .day-cover h3 em { font-style: italic; color: var(--glow-c); }
+  .day-cover .codename { font-family: var(--font-h); font-style: italic; color: var(--glow-p); font-size: 1.05rem; margin-bottom: 14px; }
+  .day-cover .brief { color: var(--text-sub); font-size: 0.92rem; }
+
+  /* LESSON CARD */
+  .lessons { padding: 28px 14px; }
+  .lessons .lbl { font-family: var(--font-d); font-size: 10px; color: var(--glow-c); margin-bottom: 14px; letter-spacing: 0.25em; text-align: center; text-shadow: 0 0 8px rgba(0,255,209,0.3); }
+  .lesson {
+    background: rgba(21,16,43,0.7); backdrop-filter: blur(4px);
+    border: 1px solid rgba(0,255,209,0.18); border-radius: 8px;
+    padding: 18px 18px; margin-bottom: 14px;
+    box-shadow: 0 4px 20px rgba(0,0,0,0.35);
+    position: relative; overflow: hidden;
+  }
+  .lesson::before { content: ""; position: absolute; top: 0; left: 0; right: 0; height: 1px; background: linear-gradient(90deg, transparent, var(--glow-c), transparent); }
+  .lesson-head { display: flex; align-items: center; gap: 12px; margin-bottom: 10px; }
+  .lesson-idx {
+    width: 32px; height: 32px; border-radius: 50%;
+    background: radial-gradient(circle, var(--glow-c) 0%, transparent 70%);
+    color: var(--bg); font-family: var(--font-d); font-size: 12px; font-weight: 700;
+    display: flex; align-items: center; justify-content: center; flex-shrink: 0;
+    box-shadow: 0 0 16px var(--glow-c);
+  }
+  .lesson-name { font-family: var(--font-h); font-size: 1.3rem; font-weight: 700; color: var(--text); }
+  .lesson-desc { font-size: 0.92rem; color: var(--text-sub); margin-bottom: 12px; }
+  .badges { display: flex; flex-direction: column; gap: 8px; margin-top: 12px; padding-top: 12px; border-top: 1px solid rgba(0,255,209,0.15); }
+  .badge { font-family: var(--font-d); font-size: 11px; padding: 3px 10px; border-radius: 12px; align-self: flex-start; }
+  .badge.tw { background: rgba(255,122,240,0.18); color: var(--glow-p); }
+  .badge.ngss { background: rgba(0,255,209,0.18); color: var(--glow-c); }
+  .badge.ib { background: rgba(86,255,122,0.18); color: var(--glow-g); }
+  .ct { color: var(--text-sub); font-size: 0.86rem; margin-top: 2px; }
+
+  /* SWATCH */
+  .swatch { padding: 26px 16px; background: var(--bg-2); border-top: 1px solid rgba(0,255,209,0.18); }
+  .swatch h4 { font-family: var(--font-d); font-size: 11px; color: var(--glow-c); margin-bottom: 14px; letter-spacing: 0.25em; text-align: center; }
+  .palette { display: grid; grid-template-columns: repeat(4, 1fr); gap: 8px; }
+  .swatch-cell { aspect-ratio: 1; border-radius: 50%; display: flex; flex-direction: column; align-items: center; justify-content: center; font-family: var(--font-d); font-size: 9px; border: 1px solid rgba(255,255,255,0.15); }
+  .sw-bg { background: var(--bg); color: var(--glow-c); box-shadow: 0 0 16px rgba(0,255,209,0.2); }
+  .sw-c { background: var(--glow-c); color: var(--bg); box-shadow: 0 0 18px var(--glow-c); }
+  .sw-p { background: var(--glow-p); color: var(--bg); box-shadow: 0 0 18px var(--glow-p); }
+  .sw-g { background: var(--glow-g); color: var(--bg); box-shadow: 0 0 18px var(--glow-g); }
+</style>
+</head>
+<body>
+<div class="nav"><a href="./e.html">← E</a><span>OPTION F · BIOLUMINESCENCE</span><a href="./g.html">G →</a></div>
+
+<section class="hero">
+  <div class="hero-photo"></div>
+  <div class="hero-kicker">— ENTOMOLOGY · NIGHT FIELD · 6-12 YR —</div>
+  <h1>
+    五種<em>會發光的</em>，
+    <br>會發聲的，會
+    <span class="pink">飛上天</span>的
+    <br>昆蟲超能力。
+  </h1>
+  <p class="lead">5 個夜晚解鎖 5 種能力，10 件螢光研究員作品。</p>
+  <p class="lead">在黑暗裡看見昆蟲真正的樣子。</p>
+  <div class="signature">⊹ Bioluminescence Field · 2026 ⊹</div>
+</section>
+
+<section class="day">
+  <div class="day-cover">
+    <div class="id">⊹ DAY 02 · ABILITY 002 ⊹</div>
+    <h3><em>聲波</em> × 冷光</h3>
+    <div class="codename"><em>Lampyridae &amp; Cicadidae</em></div>
+    <p class="brief">「螢火蟲為什麼能在腹部製造光？蟬為什麼能讓百公尺外的人聽見？」 今晚靠近這兩種會發光、會發聲的生物，動手做化學發光實驗、用聲譜儀拆解蟬鳴。</p>
+  </div>
+</section>
+
+<section class="lessons">
+  <div class="lbl">⊹ DAY 2 · LESSONS ⊹</div>
+  <div class="lesson">
+    <div class="lesson-head"><div class="lesson-idx">1</div><div class="lesson-name">化學發光實驗</div></div>
+    <p class="lesson-desc">調配冷光試劑（魯米諾＋過氧化氫＋催化劑）；親手讓試管在黑暗中發光，驗證螢火蟲為什麼比 LED 還省電。</p>
+    <div class="badges">
+      <div><span class="badge tw">INa-III-7</span><p class="ct">化學反應的能量轉換</p></div>
+      <div><span class="badge ngss">NGSS 5-PS1-2</span><p class="ct">化學反應與能量守恆</p></div>
+      <div><span class="badge ib">IB How-World-Works</span><p class="ct">為什麼生物能製造光</p></div>
+    </div>
+  </div>
+  <div class="lesson">
+    <div class="lesson-head"><div class="lesson-idx">2</div><div class="lesson-name">蟬鳴頻譜分析</div></div>
+    <p class="lesson-desc">app 錄下 3 種台灣蟬鳴叫，聲譜儀對比頻率與聲壓——以科學方法辨識物種。</p>
+  </div>
+</section>
+
+<section class="swatch">
+  <h4>⊹ COLOR PALETTE ⊹</h4>
+  <div class="palette">
+    <div class="swatch-cell sw-bg">NIGHT<br>0c0a1a</div>
+    <div class="swatch-cell sw-c">CYAN<br>00ffd1</div>
+    <div class="swatch-cell sw-p">PINK<br>ff7af0</div>
+    <div class="swatch-cell sw-g">GREEN<br>56ff7a</div>
+  </div>
+</section>
+
+<div class="nav"><a href="./e.html">← E</a><span>SAMPLE END · TAP G FOR NEXT</span><a href="./g.html">G →</a></div>
+</body>
+</html>
