@@ -1,0 +1,223 @@
+<!doctype html>
+<html lang="zh-Hant">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Option A · Field Lab Notebook</title>
+<link href="https://fonts.googleapis.com/css2?family=Caveat:wght@500;700&family=Noto+Serif+TC:wght@400;600;700&family=IBM+Plex+Mono:wght@400;500&family=Special+Elite&display=swap" rel="stylesheet">
+<style>
+  :root {
+    --paper: #fdfcf6;
+    --paper-edge: #f0e9d6;
+    --ink: #2d3325;
+    --ink-sub: #5a6452;
+    --green: #355e3b;
+    --amber: #c08a3e;
+    --red-pin: #b73a30;
+    --grid: rgba(53,94,59,0.06);
+    --font-h: "Noto Serif TC", "Heiti TC", serif;
+    --font-c: "Caveat", cursive;
+    --font-d: "IBM Plex Mono", monospace;
+    --font-k: "Special Elite", monospace;
+  }
+  * { box-sizing: border-box; margin: 0; padding: 0; }
+  body {
+    font-family: var(--font-h);
+    color: var(--ink);
+    background: var(--paper);
+    background-image:
+      linear-gradient(var(--grid) 1px, transparent 1px),
+      linear-gradient(90deg, var(--grid) 1px, transparent 1px);
+    background-size: 24px 24px;
+    line-height: 1.7;
+  }
+  .nav {
+    position: sticky; top: 0; z-index: 10;
+    background: var(--ink); color: var(--paper);
+    padding: 10px 16px; display: flex; justify-content: space-between; align-items: center;
+    font-family: var(--font-k); font-size: 11px; letter-spacing: 0.2em;
+  }
+  .nav a { color: var(--amber); text-decoration: none; }
+
+  /* HERO */
+  .hero { background: var(--ink); color: var(--paper); padding: 48px 20px 60px; position: relative; overflow: hidden; }
+  .hero::before {
+    content: "FIELD LAB · 昆蟲學調查筆記 · No.001";
+    position: absolute; top: 16px; left: 20px;
+    font-family: var(--font-k); font-size: 10px; letter-spacing: 0.25em; color: var(--amber);
+  }
+  .hero-photo {
+    background:
+      linear-gradient(135deg, var(--green) 0%, var(--ink) 100%);
+    border: 1px dashed rgba(192,138,62,0.4);
+    border-radius: 4px; min-height: 180px;
+    margin: 32px 0 24px; position: relative;
+    display: flex; align-items: center; justify-content: center;
+  }
+  .hero-photo::before {
+    content: "🦋"; font-size: 4rem; opacity: 0.4;
+  }
+  .hero-photo::after {
+    content: "Hero Photo · 拍攝中";
+    position: absolute; bottom: 12px; left: 16px;
+    font-family: var(--font-k); font-size: 11px; letter-spacing: 0.2em; color: rgba(255,255,255,0.45);
+  }
+  .hero-kicker { font-family: var(--font-k); font-size: 11px; letter-spacing: 0.25em; color: var(--amber); margin-bottom: 12px; }
+  .hero h1 { font-size: 1.5rem; line-height: 1.55; margin-bottom: 16px; }
+  .hero h1 span { display: block; }
+  .hero .lead { color: rgba(253,252,246,0.78); font-size: 0.92rem; margin-bottom: 12px; }
+  .hero .signature {
+    margin-top: 20px; padding-top: 20px; border-top: 1px dashed rgba(192,138,62,0.3);
+    font-family: var(--font-c); font-size: 1.2rem; color: var(--amber);
+  }
+
+  /* DAY COVER */
+  .day { padding: 40px 16px; background: var(--paper); }
+  .day-cover {
+    background: var(--ink); color: var(--paper);
+    border-radius: 4px; padding: 28px 24px;
+    position: relative; min-height: 220px;
+    background-image:
+      radial-gradient(rgba(192,138,62,0.08) 1px, transparent 1px);
+    background-size: 16px 16px;
+  }
+  .day-cover .pin {
+    position: absolute; top: 12px; right: 14px;
+    width: 18px; height: 18px; background: var(--red-pin);
+    border-radius: 50%; box-shadow: 0 2px 4px rgba(0,0,0,0.4);
+  }
+  .day-cover .pin::after {
+    content: ""; position: absolute; inset: 6px; border-radius: 50%;
+    background: rgba(255,255,255,0.3);
+  }
+  .day-cover .tag {
+    font-family: var(--font-k); font-size: 10px; letter-spacing: 0.25em;
+    color: var(--amber); margin-bottom: 16px;
+  }
+  .day-cover h3 { font-size: 1.4rem; margin-bottom: 6px; line-height: 1.4; }
+  .day-cover .era { font-family: var(--font-c); font-size: 1.1rem; color: var(--amber); margin-bottom: 18px; }
+  .day-cover .brief { color: rgba(253,252,246,0.85); font-size: 0.92rem; }
+
+  /* LESSON CARD */
+  .lessons { padding: 24px 12px; background: var(--paper-edge); }
+  .lessons .lbl {
+    font-family: var(--font-k); font-size: 10px; letter-spacing: 0.25em;
+    color: var(--green); margin-bottom: 12px;
+  }
+  .lesson {
+    background: var(--paper); border: 1px solid rgba(53,94,59,0.18);
+    border-left: 3px solid var(--amber); border-radius: 2px;
+    padding: 16px 16px; margin-bottom: 12px;
+  }
+  .lesson-head { display: flex; align-items: center; gap: 12px; margin-bottom: 10px; }
+  .lesson-idx {
+    background: var(--green); color: var(--paper); font-family: var(--font-d); font-size: 12px;
+    width: 32px; height: 32px; border-radius: 50%;
+    display: flex; align-items: center; justify-content: center; flex-shrink: 0;
+  }
+  .lesson-name { font-weight: 600; font-size: 1.02rem; }
+  .lesson-desc { font-size: 0.9rem; color: var(--ink-sub); margin-bottom: 12px; }
+  .badges { display: flex; flex-direction: column; gap: 8px; margin-top: 12px; padding-top: 12px; border-top: 1px dashed rgba(53,94,59,0.18); }
+  .badge { font-family: var(--font-d); font-size: 12px; padding: 3px 8px; border-radius: 3px; align-self: flex-start; }
+  .badge.tw { background: rgba(193,39,45,0.10); color: #c1272d; }
+  .badge.ngss { background: rgba(0,82,165,0.10); color: #0052a5; }
+  .badge.ib { background: rgba(16,122,87,0.10); color: #107a57; }
+  .ct { color: var(--ink-sub); font-size: 0.86rem; margin-top: 2px; }
+
+  /* SAMPLE swatch */
+  .swatch { padding: 24px 16px; background: var(--ink); color: var(--paper); }
+  .swatch h4 { font-family: var(--font-k); font-size: 11px; letter-spacing: 0.25em; color: var(--amber); margin-bottom: 16px; }
+  .palette { display: grid; grid-template-columns: repeat(4, 1fr); gap: 8px; }
+  .swatch-cell {
+    aspect-ratio: 1; border-radius: 4px;
+    display: flex; flex-direction: column; align-items: center; justify-content: center;
+    font-family: var(--font-d); font-size: 9px; color: rgba(255,255,255,0.7);
+  }
+  .sw-paper { background: var(--paper); color: var(--ink); }
+  .sw-green { background: var(--green); }
+  .sw-amber { background: var(--amber); color: var(--ink); }
+  .sw-red { background: var(--red-pin); }
+</style>
+</head>
+<body>
+
+<div class="nav">
+  <a href="./index.html">← 回</a>
+  <span>OPTION A · FIELD LAB</span>
+  <a href="./b.html">B →</a>
+</div>
+
+<section class="hero">
+  <div class="hero-photo"></div>
+  <div class="hero-kicker">── ENTOMOLOGY · FIELD STUDY · 6-12 歲 ──</div>
+  <h1>
+    <span>孩子問：「螢火蟲為什麼會發光？」</span>
+    <span>5 天後，他不只說「身體有化學反應」——</span>
+    <span>還能告訴你冷光效率為什麼比 LED 高 90%。</span>
+  </h1>
+  <p class="lead">5 種昆蟲超能力 × 10 件研究員作品 × 真實野外採集思維。</p>
+  <p class="lead">這是科學家研究昆蟲的方式。</p>
+  <div class="signature">— SEC Field Lab</div>
+</section>
+
+<section class="day">
+  <div class="day-cover">
+    <div class="pin"></div>
+    <div class="tag">DAY 2 · ABILITY #2</div>
+    <h3>聲波 × 冷光 — 螢火蟲與蟬的秘密</h3>
+    <div class="era">Lab Note · 2026 Summer</div>
+    <p class="brief">「研究員手冊翻到 #002 頁。今天解鎖第二種超能力——昆蟲怎麼用身體製造光、用身體製造聲音？我們用真實螢光蛋白做化學發光實驗，動手測蟬鳴頻率。」</p>
+  </div>
+</section>
+
+<section class="lessons">
+  <div class="lbl">─── DAY 2 LESSONS ───</div>
+  <div class="lesson">
+    <div class="lesson-head">
+      <div class="lesson-idx">1</div>
+      <div class="lesson-name">化學發光實驗</div>
+    </div>
+    <p class="lesson-desc">親手調配冷光試劑（魯米諾＋過氧化氫＋催化劑），分組驗證為什麼螢火蟲的發光效率是燈泡的 10 倍。</p>
+    <div class="badges">
+      <div>
+        <span class="badge tw">INa-III-7</span>
+        <p class="ct">化學反應的能量轉換</p>
+      </div>
+      <div>
+        <span class="badge ngss">NGSS 5-PS1-2</span>
+        <p class="ct">化學反應與能量守恆</p>
+      </div>
+      <div>
+        <span class="badge ib">IB How-World-Works</span>
+        <p class="ct">為什麼生物能製造光</p>
+      </div>
+    </div>
+  </div>
+
+  <div class="lesson">
+    <div class="lesson-head">
+      <div class="lesson-idx">2</div>
+      <div class="lesson-name">蟬鳴頻譜分析</div>
+    </div>
+    <p class="lesson-desc">手機 app 錄下 3 種台灣蟬的鳴叫，用聲譜儀對比頻率與聲壓——學會用科學方法辨識物種。</p>
+  </div>
+</section>
+
+<section class="swatch">
+  <h4>── COLOR PALETTE ──</h4>
+  <div class="palette">
+    <div class="swatch-cell sw-paper">PAPER<br>fdfcf6</div>
+    <div class="swatch-cell sw-green">GREEN<br>355e3b</div>
+    <div class="swatch-cell sw-amber">AMBER<br>c08a3e</div>
+    <div class="swatch-cell sw-red">PIN<br>b73a30</div>
+  </div>
+</section>
+
+<div class="nav">
+  <a href="./index.html">← 回</a>
+  <span>SAMPLE END · TAP B FOR NEXT</span>
+  <a href="./b.html">B →</a>
+</div>
+
+</body>
+</html>
